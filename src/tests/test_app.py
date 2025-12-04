@@ -14,6 +14,7 @@ def test_add_negative_numbers():
     assert add(-10, -20) == -30
     assert add(-85, -15) == -100
 
+# `add` - parameterized tests.
 @pytest.mark.parametrize(
     "first_addend, second_addend, expected_sum",
     [
@@ -27,6 +28,7 @@ def test_add_negative_numbers():
 def test_add_parameterized(first_addend, second_addend, expected_sum):
     assert add(first_addend, second_addend) == expected_sum
 
+# `add` - tests using fixtures.
 @pytest.fixture
 def positive_numbers():
     return [(1, 2), (3, 4), (5, 6)]
@@ -54,6 +56,7 @@ def test_is_even_with_odd_numbers():
     assert is_even(-1) is False
     assert is_even(99) is False
 
+# `is_even` - parameterized tests.
 @pytest.mark.parametrize(
     "value, expected_result",
     [
@@ -69,6 +72,7 @@ def test_is_even_with_odd_numbers():
 def test_is_even_parameterized(value, expected_result):
     assert is_even(value) is expected_result
 
+# `is_even` - tests using fixtures.
 @pytest.fixture
 def even_numbers():
     return [2, 4, 6]
